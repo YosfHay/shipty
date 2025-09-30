@@ -1,0 +1,18 @@
+@page "/products"
+@inject HttpClient Http
+
+<h2 class="text-lg font-semibold">מוצרים</h2>
+@if (products == null) { <p>טוען...</p> } else {
+    <ul class="space-y-2">
+    @foreach(var p in products){
+        <li class="bg-white p-2 rounded shadow">@p.Name - ₪@p.Price - Stock: @p.Stock</li>
+    }
+    </ul>
+}
+@code{
+    List<ProductDto>? products;
+    protected override async Task OnInitializedAsync(){
+        products = await Http.GetFromJsonAsync<List<ProductDto>>("/api/products");
+    }
+    public class ProductDto { public int Id { get; set; } public string Name { get; set; } = default!; public decimal Price { get; set; } public int Stock { get; set; } }
+}

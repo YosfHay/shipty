@@ -1,0 +1,19 @@
+@page "/profile"
+@inject HttpClient Http
+
+<h2 class="text-lg font-semibold">הפרופיל שלי</h2>
+<p>המידע נטען מה-API (users).</p>
+@if (users == null) { <p>טוען...</p> } else {
+    <ul class="bg-white p-4 rounded shadow">
+    @foreach(var u in users) {
+        <li>@u.Id - @u.Name - @u.Email - @u.Role</li>
+    }
+    </ul>
+}
+@code{
+    List<UserDto>? users;
+    protected override async Task OnInitializedAsync(){
+        users = await Http.GetFromJsonAsync<List<UserDto>>("/api/users");
+    }
+    public class UserDto { public int Id { get; set; } public string Name { get; set; } = default!; public string Email { get; set; } = default!; public string Role { get; set; } = default!; }
+}

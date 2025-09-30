@@ -1,0 +1,9 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shiftify.Mobile.UserPage">
+  <VerticalStackLayout Padding="20" Spacing="10">
+    <Label Text="User Page" FontSize="24" HorizontalOptions="Center"/>
+    <Label Text="Demo user info"/>
+    <Button Text="Back" Clicked="OnBackClicked"/>
+  </VerticalStackLayout>
+</ContentPage>

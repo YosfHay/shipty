@@ -1,0 +1,30 @@
+@page "/admin/shifts"
+@inject HttpClient Http
+
+<h2 class="text-lg font-semibold">ניהול משמרות (Admin)</h2>
+
+@if (shifts == null) { <p>טוען...</p> } else {
+    <table class="min-w-full bg-white rounded shadow">
+        <thead><tr><th>Id</th><th>Start</th><th>End</th><th>Position</th><th>Assigned</th><th>Actions</th></tr></thead>
+        <tbody>
+        @foreach(var s in shifts){
+            <tr>
+                <td>@s.Id</td><td>@s.Start</td><td>@s.End</td><td>@s.Position</td><td>@(s.AssignedUser?.Name ?? "-")</td>
+                <td><button class="px-2 py-1 bg-green-500 text-white rounded" @onclick="() => Assign(s.Id)">Assign to first user</button></td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+@code {
+    List<ShiftDto>? shifts;
+    protected override async Task OnInitializedAsync(){
+        shifts = await Http.GetFromJsonAsync<List<ShiftDto>>("/api/shifts");
+    }
+    public async Task Assign(int id){
+        // naive assign to user 1 for demo
+        var resp = await Http.PutAsJsonAsync($"/api/shifts/assign/{id}", new { UserId = 1 });
+        await OnInitializedAsync();
+    }
+    public class ShiftDto { public int Id { get; set; } public DateTime Start { get; set; } public DateTime End { get; set; } public string Position { get; set; } = default!; public UserDto? AssignedUser { get; set; } public class UserDto { public int Id { get; set; } public string Name { get; set; } = default!; } }
+}

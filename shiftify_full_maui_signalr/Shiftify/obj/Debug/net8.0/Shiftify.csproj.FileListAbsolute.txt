@@ -1,0 +1,9 @@
+C:\Users\רננה ישורון המלכה\Downloads\shiftify_full_maui_signalr\Shiftify\obj\Debug\net8.0\Shiftify.csproj.AssemblyReference.cache
+C:\Users\רננה ישורון המלכה\Downloads\shiftify_full_maui_signalr\Shiftify\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\רננה ישורון המלכה\Downloads\shiftify_full_maui_signalr\Shiftify\obj\Debug\net8.0\Shiftify.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\רננה ישורון המלכה\Downloads\shiftify_full_maui_signalr\Shiftify\obj\Debug\net8.0\Shiftify.AssemblyInfoInputs.cache
+C:\Users\רננה ישורון המלכה\Downloads\shiftify_full_maui_signalr\Shiftify\obj\Debug\net8.0\Shiftify.AssemblyInfo.cs
+C:\Users\רננה ישורון המלכה\Downloads\shiftify_full_maui_signalr\Shiftify\obj\Debug\net8.0\Shiftify.csproj.CoreCompileInputs.cache
+C:\Users\רננה ישורון המלכה\Downloads\shiftify_full_maui_signalr\Shiftify\obj\Debug\net8.0\Shiftify.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\רננה ישורון המלכה\Downloads\shiftify_full_maui_signalr\Shiftify\obj\Debug\net8.0\Shiftify.RazorAssemblyInfo.cache
+C:\Users\רננה ישורון המלכה\Downloads\shiftify_full_maui_signalr\Shiftify\obj\Debug\net8.0\Shiftify.RazorAssemblyInfo.cs

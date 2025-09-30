@@ -1,0 +1,17 @@
+@page "/admin/products"
+@inject HttpClient Http
+<h2 class="text-lg font-semibold">ניהול מוצרים (Admin)</h2>
+<input placeholder="Name" @bind="name" class="p-2 border" /> <input placeholder="Price" @bind="price" class="p-2 border" />
+<button class="ml-2 p-2 bg-blue-600 text-white" @onclick="Create">Create</button>
+
+@if (products == null) { <p>טוען...</p> } else {
+    <ul class="space-y-2 mt-2">@foreach(var p in products){ <li class="bg-white p-2 rounded shadow">@p.Name - @p.Price - Stock:@p.Stock</li> }</ul>
+}
+
+@code {
+    List<ProductDto>? products;
+    string name = ""; decimal price = 0;
+    protected override async Task OnInitializedAsync(){ products = await Http.GetFromJsonAsync<List<ProductDto>>("/api/products"); }
+    public async Task Create(){ await Http.PostAsJsonAsync("/api/products", new { Name = name, Price = price, Stock = 0 }); await OnInitializedAsync(); }
+    public class ProductDto { public int Id { get; set; } public string Name { get; set; } = default!; public decimal Price { get; set; } public int Stock { get; set; } }
+}

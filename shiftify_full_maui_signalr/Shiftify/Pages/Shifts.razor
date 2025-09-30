@@ -1,0 +1,23 @@
+@page "/shifts"
+@inject HttpClient Http
+
+<h2 class="text-lg font-semibold">משמרות</h2>
+@if (shifts == null) { <p>טוען...</p> } else {
+    <table class="min-w-full bg-white rounded shadow">
+        <thead><tr><th>מזהה</th><th>start</th><th>end</th><th>position</th><th>assigned</th></tr></thead>
+        <tbody>
+        @foreach(var s in shifts){
+            <tr>
+                <td>@s.Id</td><td>@s.Start</td><td>@s.End</td><td>@s.Position</td><td>@(s.AssignedUser?.Name ?? "-" )</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+@code {
+    List<ShiftDto>? shifts;
+    protected override async Task OnInitializedAsync(){
+        shifts = await Http.GetFromJsonAsync<List<ShiftDto>>("/api/shifts");
+    }
+    public class ShiftDto { public int Id { get; set; } public DateTime Start { get; set; } public DateTime End { get; set; } public string Position { get; set; } = default!; public UserDto? AssignedUser { get; set; } public class UserDto { public int Id { get; set; } public string Name { get; set; } = default!; } }
+}

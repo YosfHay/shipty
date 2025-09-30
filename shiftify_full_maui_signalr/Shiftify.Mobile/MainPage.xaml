@@ -1,0 +1,27 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Shiftify.Mobile.MainPage">
+  <VerticalStackLayout Padding="20" Spacing="10">
+    <Label Text="Shifts" FontSize="24" HorizontalOptions="Center"/>
+    <Button Text="Refresh" Clicked="OnLoadShiftsClicked"/>
+    <CollectionView x:Name="ShiftsCollection" SelectionMode="None">
+      <CollectionView.ItemTemplate>
+        <DataTemplate>
+          <Frame Padding="10" Margin="5" BorderColor="Gray">
+            <VerticalStackLayout>
+              <Label Text="{Binding Position}" FontAttributes="Bold"/>
+              <Label Text="{Binding Start}"/>
+              <Label Text="{Binding End}"/>
+              <Label Text="Assigned: {Binding AssignedUserName}"/>
+                <Button Text="Request Swap" Clicked="OnRequestSwapClicked"/>
+  </VerticalStackLayout>
+          </Frame>
+        </DataTemplate>
+      </CollectionView.ItemTemplate>
+    </CollectionView>
+    <Button Text="User Page" Clicked="OnUserPageClicked"/>
+    <Button Text="Products" Clicked="OnProductsPageClicked"/>
+    <Button Text="Logout" Clicked="OnLogoutClicked"/>
+      <Button Text="Request Swap" Clicked="OnRequestSwapClicked"/>
+  </VerticalStackLayout>
+</ContentPage>

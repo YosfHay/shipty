@@ -1,0 +1,12 @@
+@page "/admin/users"
+@inject HttpClient Http
+
+<h2 class="text-lg font-semibold">ניהול משתמשים (Admin)</h2>
+@if (users == null) { <p>טוען...</p> } else {
+    <ul class="space-y-2">@foreach(var u in users){ <li class="bg-white p-2 rounded shadow">@u.Id - @u.Name - @u.Email - @u.Role</li> }</ul>
+}
+@code {
+    List<UserDto>? users;
+    protected override async Task OnInitializedAsync(){ users = await Http.GetFromJsonAsync<List<UserDto>>("/api/users"); }
+    public class UserDto { public int Id { get; set; } public string Name { get; set; } = default!; public string Email { get; set; } = default!; public string Role { get; set; } = default!; }
+}
